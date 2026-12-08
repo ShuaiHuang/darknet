@@ -1,11 +1,11 @@
 GPU=1
 CUDNN=0
 OPENCV=1
-OPENMP=0
+OPENMP=1
 DEBUG=0
 
-ARCH= -gencode arch=compute_50,code=[sm_50,compute_50] \
-      -gencode arch=compute_52,code=[sm_52,compute_52]
+ARCH= -gencode arch=compute_89,code=[sm_89,compute_89]
+#       -gencode arch=compute_52,code=[sm_52,compute_52]
 
 # This is what I use, uncomment if you know your arch and want to specify
 # ARCH= -gencode arch=compute_52,code=compute_52

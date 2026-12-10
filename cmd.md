@@ -55,3 +55,19 @@ python test.py --model ../../darknet/cfg/yolov3.cfg --weights ../../darknet/back
 ```bash
 ./darknet detector map ../network-slimming/darknet/cfg/coco.data ../network-slimming/darknet/cfg/yolov3.cfg ../network-slimming/darknet/backup/yolov3_262500.weights -points 101
 ```
+
+## 7. Setup darknet-AlexeyAB
+
+```bash
+git submodule update --init --recursive
+mkdir build_release && cd build_release
+cmake ..   -DENABLE_CUDA=ON   -DENABLE_CUDNN=ON   -DENABLE_OPENCV=ON   -DENABLE_CUDNN_HALF=ON   -DCUDA_ARCHITECTURES=native
+cmake --build . --target install --parallel 8
+```
+
+## 8. Train YOLOv3 with darknet-AlexeyAB
+
+```bash
+cd darknet-AlexeyAB
+./darknet detector train ../darknet/cfg/coco-person.data ../darknet/cfg/yolov3-person.cfg ../darknet/darknet53.conv.74 -map
+```
